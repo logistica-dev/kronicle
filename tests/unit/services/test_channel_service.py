@@ -1,6 +1,7 @@
 # tests/unit/services/test_channel_service.py
+from typing import Any
 from unittest.mock import AsyncMock, MagicMock, patch
-from uuid import uuid4
+from uuid import UUID, uuid4
 
 import pytest
 
@@ -27,8 +28,8 @@ def service(mock_repo):
 
 
 def make_payload(**overrides):
-    channel_id = overrides.get("channel_id", uuid4())
-    channel = {
+    channel_id: UUID = overrides.get("channel_id", uuid4())
+    channel: dict[str, Any] = {
         "id": channel_id,
         "channel_id": channel_id,
         "name": "test-channel",

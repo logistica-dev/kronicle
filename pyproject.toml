@@ -33,7 +33,7 @@ dependencies = [
     "pydantic>=2.14.4",
     "pydantic-core>=2.50.5",
     "pydantic-settings>=2.16.3",
-    "python-jose>=3.5.0",
+    "PyJWT>=2.10.1",
     "rich>=15.0.0",
     "secure>=2.0.2",
     "sqlalchemy[postgresql]>=2.1.9",
@@ -112,7 +112,7 @@ include = ["kronicle*"]
 
 # ----- Tool: pyright
 [tool.pyright]
-exclude = ["**/__pycache__", "**/.env", "**/.vscod*"]
+exclude = ["**/__pycache__", "**/.env", "**/.vscod*", "~/.cache"]
 extraPaths = ["src", "../kronicle-sdk/src"]
 include = ["src", "tests", "scripts"]
 pythonVersion = "3.11"
@@ -134,7 +134,7 @@ line-length = 120
 fix = true
 # common codes: E/F=flake8, I=imports, B=bugs, C=complexity
 # line length handled by Black
-exclude = ["**/.venv", "**/__pycache__", "**/.env"]
+exclude = ["**/.venv", "**/__pycache__", "**/.env", "~/.cache"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "C"]

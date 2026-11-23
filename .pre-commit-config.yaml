@@ -5,13 +5,17 @@ repos:
     rev: 0.9.1
     hooks:
       - id: nbstripout
-  # - repo: https://github.com/charliermarsh/ruff-pre-commit
-  #   rev: v0.14.10
-  #   hooks:
-  #     - id: ruff
-  #       args: [--fix] # auto-fix issues
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.6 # match local ruff
+    hooks:
+      - id: ruff-check
+        args: [--fix] # auto-fix issues
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.30.1
+    hooks:
+      - id: gitleaks
   - repo: https://github.com/psf/black
-    rev: 26.5.1
+    rev: 26.10.1 # match local black
     hooks:
       - id: black
         language_version: python3.12
@@ -32,6 +36,7 @@ repos:
       - id: check-vcs-permalinks
       - id: check-yaml
       - id: detect-private-key
+      - id: debug-statements
       - id: end-of-file-fixer
         exclude: openapi\.json
       - id: trailing-whitespace

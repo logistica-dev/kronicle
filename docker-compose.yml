@@ -10,7 +10,7 @@ services:
     environment:
       # Set from env file or .env
       POSTGRES_USER: ${POSTGRES_USER:-kronicle_pgsu}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-add1ddd6-0076-4021-b0bf-b00b0c25e24d}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env (see .env.example)}
       POSTGRES_DB: ${POSTGRES_DB:-kronicle_db}
       KRONICLE_DB_NAME: ${KRONICLE_DB_NAME}
     volumes:
@@ -55,13 +55,13 @@ services:
       # To encode in base64 the usr:pwd pair, you can define a function like
       #   b64() { echo -n "$1" | basenc --base64 -w 0 }
       # Then use it like this:
-      #   b64 "kronicle:add1ddd6-0076-4021-b0bf-b00b0c25e24d"
-      KRONICLE_DB_SU_CREDS: ${KRONICLE_DB_SU_CREDS:-a3JvbmljbGVfcGdzdTphZGQxZGRkNi0wMDc2LTQwMjEtYjBiZi1iMDBiMGMyNWUyNGQ}
+      #   b64 "kronicle_pgsu:$POSTGRES_PASSWORD"
+      KRONICLE_DB_SU_CREDS: ${KRONICLE_DB_SU_CREDS:?Set KRONICLE_DB_SU_CREDS in .env (b64 of usr:pwd, see .env.example)}
 
       # DB user for accessing data (channels metadata + timeseries)
-      KRONICLE_CHAN_CREDS: ${KRONICLE_CHAN_CREDS:-Y2hhbjpDaGFuX3A0NTV3MFJkIQ}
+      KRONICLE_CHAN_CREDS: ${KRONICLE_CHAN_CREDS:?Set KRONICLE_CHAN_CREDS in .env (b64 of usr:pwd, see .env.example)}
       # DB user for accessing RBAC definition
-      KRONICLE_RBAC_CREDS: ${KRONICLE_RBAC_CREDS:-cmJhYzpSYmFjX3A0NTV3MFJkIQ}
+      KRONICLE_RBAC_CREDS: ${KRONICLE_RBAC_CREDS:?Set KRONICLE_RBAC_CREDS in .env (b64 of usr:pwd, see .env.example)}
 
       KRONICLE_PORT: 8000
       KRONICLE_HOST: 0.0.0.0
@@ -70,8 +70,8 @@ services:
       # You may use the script to hash these:
       #   python3 scripts/utils/hash_creds.py <username> <email> <password>
       # Ex:
-      #   python3 ./scripts/utils/hash_creds.py kronicle_maintainer kronicle_maintainer@irisa.fr Feb58bc0-a40c-4e6f-a8d2-11d641876886
-      KRONICLE_SU_INFO: ${KRONICLE_SU_INFO:-a3JvbmljbGVfbWFpbnRhaW5lcjprcm9uaWNsZV9tYWludGFpbmVyQGlyaXNhLmZyOiRhcmdvbjJpZCR2PTE5JG09NjU1MzYsdD0zLHA9NCRyYkdpRHNxRnYwNVpNSmJBb0VLQTVnJHQwc0ZZV3FXaEwyTjJkWThvazNUNGZpQ3QrNkhVV2tzbW5DZ2pCRVI5dHM}
+      #   python3 ./scripts/utils/hash_creds.py kronicle_maintainer you@example.org "$(openssl rand -hex 16)"
+      KRONICLE_SU_INFO: ${KRONICLE_SU_INFO:?Set KRONICLE_SU_INFO in .env (b64 of username:email:argon2_hash, see .env.example)}
 
       KRONICLE_CONF: /opt/kronicle/conf/default-conf.ini
       KRONICLE_ENV: test

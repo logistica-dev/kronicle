@@ -1,7 +1,7 @@
 # kronicle/auth/jwt_service.py
 from datetime import datetime, timedelta, timezone
 
-from jose import jwt
+import jwt
 
 from kronicle.deps.settings import JWTSettings
 from kronicle.errors.error_types import UnauthorizedError

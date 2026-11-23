@@ -2,8 +2,8 @@
 from unittest.mock import MagicMock, patch
 from uuid import uuid4
 
+import jwt
 import pytest
-from jose import jwt
 
 from kronicle.auth.jwt_service import JWTService
 from kronicle.errors.error_types import UnauthorizedError
@@ -12,7 +12,7 @@ from kronicle.errors.error_types import UnauthorizedError
 @pytest.fixture
 def jwt_conf():
     conf = MagicMock()
-    conf.get_secret.return_value = "test-secret-key-12345"
+    conf.get_secret.return_value = "test-secret-key-1234567890123456789"  # gitleaks:allow
     conf.algorithm = "HS256"
     conf.expiration_minutes = 30
     return conf
@@ -34,12 +34,12 @@ def mock_user():
 class TestInit:
     def test_initializes_with_config(self, jwt_conf):
         svc = JWTService(jwt_conf=jwt_conf)
-        assert svc._secret == "test-secret-key-12345"
+        assert svc._secret == "test-secret-key-1234567890123456789"  # gitleaks:allow
         assert svc._algo == "HS256"
         assert svc._exp_minutes == 30
 
     def test_stores_config_values(self, jwt_conf):
-        jwt_conf.get_secret.return_value = "another-secret"
+        jwt_conf.get_secret.return_value = "another-secret"  # nosec B105
         jwt_conf.algorithm = "HS512"
         jwt_conf.expiration_minutes = 60
         svc = JWTService(jwt_conf=jwt_conf)
@@ -79,13 +79,13 @@ class TestCreateAccessToken:
         payload = args[0]
         assert payload["sub"] == str(mock_user.id)
         assert "exp" in payload
-        assert args[1] == "test-secret-key-12345"
+        assert args[1] == "test-secret-key-1234567890123456789"
         assert kwargs["algorithm"] == "HS256"
 
 
 class TestDecodeToken:
     def test_valid_token_decodes_correctly(self, service):
-        token = jwt.encode({"sub": "123"}, "test-secret-key-12345", algorithm="HS256")
+        token = jwt.encode({"sub": "123"}, "test-secret-key-1234567890123456789", algorithm="HS256")
         result = service.decode_token(token)
         assert result["sub"] == "123"
 
@@ -99,12 +99,12 @@ class TestDecodeToken:
             service.decode_token("invalid.jwt.token")
 
     def test_wrong_secret_raises_unauthorized(self, service):
-        token = jwt.encode({"sub": "123"}, "wrong-secret", algorithm="HS256")
+        token = jwt.encode({"sub": "123"}, "wrong-secret-12345678901234567890", algorithm="HS256")
         with pytest.raises(UnauthorizedError, match="Invalid token"):
             service.decode_token(token)
 
     def test_tampered_token_raises_unauthorized(self, service):
-        token = jwt.encode({"sub": "123"}, "test-secret-key-12345", algorithm="HS256")
+        token = jwt.encode({"sub": "123"}, "test-secret-key-1234567890123456789", algorithm="HS256")
         parts = token.split(".")
         tampered = parts[0] + "." + parts[1] + ".invalidsignature"
         with pytest.raises(UnauthorizedError, match="Invalid token"):
@@ -113,18 +113,18 @@ class TestDecodeToken:
 
 class TestVerifyToken:
     def test_valid_token_returns_true(self, service):
-        token = jwt.encode({"sub": "123"}, "test-secret-key-12345", algorithm="HS256")
+        token = jwt.encode({"sub": "123"}, "test-secret-key-1234567890123456789", algorithm="HS256")
         assert service.verify_token(token) is True
 
     def test_invalid_token_returns_false(self, service):
         assert service.verify_token("invalid.jwt.token") is False
 
     def test_tampered_token_returns_false(self, service):
-        token = jwt.encode({"sub": "123"}, "test-secret-key-12345", algorithm="HS256")
+        token = jwt.encode({"sub": "123"}, "test-secret-key-1234567890123456789", algorithm="HS256")
         parts = token.split(".")
         tampered = parts[0] + "." + parts[1] + ".badsig"
         assert service.verify_token(tampered) is False
 
     def test_wrong_secret_returns_false(self, service):
-        token = jwt.encode({"sub": "123"}, "wrong-secret", algorithm="HS256")
+        token = jwt.encode({"sub": "123"}, "wrong-secret-12345678901234567890", algorithm="HS256")
         assert service.verify_token(token) is False
