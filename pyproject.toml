@@ -44,7 +44,7 @@ dependencies = [
 [dependency-groups]
 dev = [
     "black>=26.10.1",
-    "commitizen>=4.20.0",
+    "commitizen>=4.20.1",
     "pre-commit>=4.7.0",
     "pyright>=1.1.414",
     "ruff>=0.17.6",
@@ -58,7 +58,7 @@ test = [
     "pytest-asyncio>=1.5.0",
     "pytest-cov>=7.1.0",
     "requests>=2.34.2",
-    "tox>=4.67.15",
+    "tox>=4.67.16",
     "tox-uv>=1.37.9",
 ]
 
