@@ -112,7 +112,7 @@ async def fetch_channel(
 
 
 @shared_read_router.get(
-    "/channels/{channel_id}/rows",
+    path="/channels/{channel_id}/rows",
     summary="Fetch stored rows for a specific channel",
     description=(
         "Retrieves all stored time-series rows for the specified `channel_id`.\n"
@@ -129,6 +129,24 @@ async def fetch_channel_rows(
 ) -> ResponsePayload:
     request_filter = RowRequestFilter.from_query(filter)
     return await data_service.fetch_rows(channel_id, filter=request_filter)
+
+
+@shared_read_router.get(
+    path="/channels/{channel_id}/rows/{row_id}",
+    summary="Fetch a single row for a specific channel",
+    description=(
+        "Retrieves a single stored time-series row for the specified `channel_id` and `row_id`.\n"
+        "The response includes channel metadata and the matching row.\n"
+    ),
+    response_model=ResponsePayload,
+    dependencies=[Depends(require_any_permission(PermStr.CHANNEL_READ, PermStr.ROW_READ))],
+)
+async def fetch_channel_row(
+    channel_id: UUID,
+    row_id: int,
+    data_service: ChannelService = Depends(channel_service),  # noqa: B008
+) -> ResponsePayload:
+    return await data_service.fetch_row(channel_id, row_id=row_id)
 
 
 @shared_read_router.get(

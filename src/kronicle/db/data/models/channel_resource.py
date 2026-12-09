@@ -199,6 +199,14 @@ class ChannelResource:
             await self.timeseries.fetch(db, context=context)
         return self
 
+    async def fetch_row(self, db: PoolConnectionProxy, *, row_id: int) -> ChannelResource:
+        await self.count_rows(db)
+        if self.row_nb:
+            await self.timeseries.fetch_by_row_id(db, row_id=row_id)
+        if not self.timeseries.rows:
+            raise NotFoundError("Row not found", details={"row_id": row_id, "channel_id": uuid_to_str(self.channel_id)})
+        return self
+
     async def insert_rows(
         self,
         db: PoolConnectionProxy,

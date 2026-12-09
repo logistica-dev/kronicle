@@ -8,6 +8,7 @@ from kronicle.api.shared_read_routes import (
     fetch_all_channels_metadata,
     fetch_channel,
     fetch_channel_columns,
+    fetch_channel_row,
     fetch_channel_rows,
 )
 from kronicle.db.data.models.channel_schema import ChannelSchema
@@ -112,6 +113,19 @@ class TestFetchChannelRows:
         mock_from_query.assert_called_once_with(filter_param)
         data_service.fetch_rows.assert_awaited_once_with(channel_id, filter="request_filter")
         assert result == "rows"
+
+
+class TestFetchChannelRow:
+    @pytest.mark.asyncio
+    async def test_fetches_single_row(self):
+        data_service = AsyncMock()
+        data_service.fetch_row.return_value = "row"
+        channel_id = uuid4()
+
+        result = await fetch_channel_row(channel_id=channel_id, row_id=42, data_service=data_service)
+
+        data_service.fetch_row.assert_awaited_once_with(channel_id, row_id=42)
+        assert result == "row"
 
 
 class TestFetchChannelColumns:

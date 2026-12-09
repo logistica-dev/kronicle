@@ -355,6 +355,17 @@ class ChannelTimeseries:
         self.set_rows([dict(r) for r in rows])
         return self
 
+    async def fetch_by_row_id(self, db: PoolConnectionProxy, *, row_id: int) -> ChannelTimeseries:
+        """Fetch a single row by its row_id."""
+        if not await self.table_exists(db):
+            self.clear_rows()
+            return self
+
+        sql_req = f"SELECT * FROM {self.table} WHERE row_id = $1"  # nosec B608
+        rows = await db.fetch(sql_req, row_id)
+        self.set_rows([dict(r) for r in rows])
+        return self
+
     async def insert(self, db: PoolConnectionProxy, *, strict: bool = False) -> ChannelTimeseries:
         """
         Append all rows currently held in the ChannelTimeseries into the DB.

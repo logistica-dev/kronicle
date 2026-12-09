@@ -216,6 +216,11 @@ class ChannelService:
         skip = filter.skip_received if filter and filter.skip_received is not None else True
         return ResponsePayload.from_channel_resource(channel, skip_received=skip)
 
+    async def fetch_row(self, channel_id: UUID, *, row_id: int) -> ResponsePayload:
+        """Fetch a single row for a given channel."""
+        channel = await self._repo.fetch_channel_row(ensure_uuid4(channel_id), row_id=row_id)
+        return ResponsePayload.from_channel_resource(channel, skip_received=True)
+
     # async def fetch_all_rows(self, *, filter: RowRequestFilter | None = None) -> list[ResponsePayload]:
     #     """
     #     Fetch all rows for all channels.

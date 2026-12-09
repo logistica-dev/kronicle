@@ -90,6 +90,7 @@ omit = ["src/kronicle/_build.py", "*/__init__.py"]
 
 # ----- Tool: pytest
 [tool.pytest.ini_options]
+asyncio_default_fixture_loop_scope = "function"
 markers = [
     "integration: marks tests as integration tests that require a running server",
 ]

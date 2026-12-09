@@ -214,6 +214,11 @@ class ChannelRepository:
             row_filter = RowFetchContext(column_types=channel.column_types, in_filters=filter or RowRequestFilter())
             return await channel.fetch_rows(db, context=row_filter)
 
+    async def fetch_channel_row(self, channel_id: UUID, *, row_id: int) -> ChannelResource:
+        async with self._db.transaction() as db:
+            channel: ChannelResource = await ChannelResource.fetch(db, channel_id)
+            return await channel.fetch_row(db, row_id=row_id)
+
     async def create_channel(self, processed: ProcessedPayload) -> ChannelResource:
         """
         Create metadata and ensure timeseries table exists.

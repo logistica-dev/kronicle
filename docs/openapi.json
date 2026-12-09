@@ -467,6 +467,64 @@
         }
       }
     },
+    "/api/v1/channels/{channel_id}/rows/{row_id}": {
+      "get": {
+        "tags": [
+          "Read data"
+        ],
+        "summary": "Fetch a single row for a specific channel",
+        "description": "Retrieves a single stored time-series row for the specified `channel_id` and `row_id`.\nThe response includes channel metadata and the matching row.",
+        "operationId": "fetch_channel_row_api_v1_channels__channel_id__rows__row_id__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "channel_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Channel Id"
+            }
+          },
+          {
+            "name": "row_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Row Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponsePayload"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/channels/{channel_id}/columns": {
       "get": {
         "tags": [
@@ -1128,6 +1186,64 @@
             }
           }
         },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponsePayload"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/data/v1/channels/{channel_id}/rows/{row_id}": {
+      "get": {
+        "tags": [
+          "Input data"
+        ],
+        "summary": "Fetch a single row for a specific channel",
+        "description": "Retrieves a single stored time-series row for the specified `channel_id` and `row_id`.\nThe response includes channel metadata and the matching row.",
+        "operationId": "fetch_channel_row_data_v1_channels__channel_id__rows__row_id__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "channel_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Channel Id"
+            }
+          },
+          {
+            "name": "row_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Row Id"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": "Successful Response",
@@ -1977,6 +2093,64 @@
             }
           }
         },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponsePayload"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/setup/v1/channels/{channel_id}/rows/{row_id}": {
+      "get": {
+        "tags": [
+          "Setup data channels"
+        ],
+        "summary": "Fetch a single row for a specific channel",
+        "description": "Retrieves a single stored time-series row for the specified `channel_id` and `row_id`.\nThe response includes channel metadata and the matching row.",
+        "operationId": "fetch_channel_row_setup_v1_channels__channel_id__rows__row_id__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "channel_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Channel Id"
+            }
+          },
+          {
+            "name": "row_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Row Id"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": "Successful Response",
